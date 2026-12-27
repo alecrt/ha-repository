@@ -1,6 +1,6 @@
 name: "TecnoOut FastAPI"
-description: "TecnoOut Fast API addon to expose a custom API and WS for management from mobile app"
-version: "1.1.5"
+description: "Home Assistant add-on for Tecnoalarm panels with REST, WebSocket and Firebase notifications"
+version: "1.2.0"
 slug: "tecno_out_fast_api"
 init: false
 arch:
@@ -11,28 +11,26 @@ startup: services
 ports:
   8000/tcp: 8000
 
-# Opzioni predefinite
 options:
   log_level: info
-  host: null
+  host: ""
   port: 10102
-  code: null
-  apikey: null
-  token: ""
-  firebase: "/share/firebase-credentials.json"
+  code: ""
+  apikey: ""
+  topic_fallback: false
 
-# Schema di validazione
 schema:
-  log_level: list(trace|debug|info|notice|warning|error|fatal)
+  log_level: list(trace|debug|info|notice|warning|error|fatal)?
   host: str
   port: int(1,65535)
-  code: int(0,999999)
+  code: password
   apikey: password
-  token: str?
-  firebase: str
+  token: password?
+  firebase: str?
+  topic_fallback: bool?
 
 map:
   - type: share
-    read_only: False
+    read_only: true
 
 image: "alecrt/{arch}-tecnoout-fastapi"
