@@ -1,6 +1,6 @@
 name: "TecnoOut FastAPI"
 description: "Home Assistant add-on for Tecnoalarm panels with REST, WebSocket and Firebase notifications"
-version: "1.3.0"
+version: "1.5.0"
 slug: "tecno_out_fast_api"
 init: false
 arch:
